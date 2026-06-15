@@ -1,11 +1,66 @@
 @import "tailwindcss";
 
 @theme {
-  --color-sw-teal: #5cc5a7;
-  --color-sw-teal-dark: #4eb095;
-  --color-sw-orange: #ff652f;
-  --color-sw-orange-dark: #e55a29;
-  --color-sw-gray: #eeeeee;
-  --color-sw-dark-gray: #999999;
-  --color-sw-text: #333333;
+  --font-sans: 'Inter', sans-serif;
+  
+  /* Primary brand colors - Sky Blue */
+  --color-primary: #0284c7; /* Sky 600 */
+  --color-primary-dark: #0369a1; /* Sky 700 */
+  
+  /* Danger colors */
+  --color-danger: #ef4444; /* Red 500 */
+  --color-danger-dark: #dc2626; /* Red 600 */
+
+  /* Light theme mapping over the existing dark 'zinc' classes */
+  --color-zinc-950: #f0f9ff; /* Sky 50 - Main bluish background */
+  --color-zinc-900: #ffffff; /* White - Card background */
+  --color-zinc-800: #e0f2fe; /* Sky 100 - Borders */
+  --color-zinc-700: #bae6fd; /* Sky 200 - Focus borders */
+  --color-zinc-600: #94a3b8; /* Slate 400 - Muted icons */
+  --color-zinc-500: #64748b; /* Slate 500 - Secondary text */
+  --color-zinc-400: #475569; /* Slate 600 - Normal text */
+  --color-zinc-300: #334155; /* Slate 700 - Emphasis text */
+  --color-zinc-200: #1e293b; /* Slate 800 - Bold text */
+  --color-zinc-100: #0f172a; /* Slate 900 - Headings */
+  
+  --animate-fade-in: fade-in 0.3s ease-out;
+  --animate-slide-up: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-scale-in: scale-in 0.2s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-950 text-zinc-100 antialiased selection:bg-primary/30;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/90 backdrop-blur-md border border-zinc-800 shadow-sm;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-zinc-800 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all duration-200 placeholder-zinc-500 text-zinc-100 shadow-sm;
+  }
+  .btn-primary {
+    @apply px-4 py-3 bg-primary hover:bg-primary-dark text-white rounded-xl font-medium transition-all duration-200 shadow-md shadow-primary/20 hover:shadow-primary/40 active:scale-95;
+  }
+  .btn-secondary {
+    @apply px-4 py-3 bg-white hover:bg-zinc-950 text-zinc-300 border border-zinc-800 rounded-xl font-medium transition-all duration-200 shadow-sm active:scale-95;
+  }
+  .card {
+    @apply bg-white border border-zinc-800 rounded-2xl p-6 shadow-sm;
+  }
 }

@@ -1,9 +1,11 @@
 import React, { useState, useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import { Mail, Lock, User, UserPlus, Users, Receipt, TrendingUp } from 'lucide-react';
+import { Mail, Lock, User, UserPlus, Users, Receipt, TrendingUp, Mail as MailIcon } from 'lucide-react';
 
 export default function Register() {
+  const location = useLocation();
+  const inviteToken = new URLSearchParams(location.search).get('token');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -103,6 +105,14 @@ export default function Register() {
           style={{ background: 'rgba(10, 15, 30, 0.85)', backdropFilter: 'blur(24px)', borderLeft: '1px solid rgba(255,255,255,0.07)' }}
         >
           <div className="mb-8">
+            {inviteToken && (
+              <div className="mb-5 bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-4 py-3 flex items-start gap-3">
+                <MailIcon size={18} className="text-emerald-400 mt-0.5 flex-shrink-0" />
+                <p className="text-emerald-300 text-sm">
+                  You've been invited to join a group! Create your account to accept the invitation.
+                </p>
+              </div>
+            )}
             <h2 className="text-3xl font-extrabold text-white mb-2">Create Account</h2>
             <p className="text-slate-400">Join to start splitting expenses with friends</p>
           </div>
